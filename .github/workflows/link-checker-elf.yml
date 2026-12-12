@@ -1,0 +1,32 @@
+name: Guildmas Stop D - Link Checker Elf
+
+on:
+  schedule:
+    - cron: "0 23 * * *"
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  link-checker-elf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Link Checker Elf
+        run: |
+          python3 automation/link_checker_elf.py --repo . --out LINK_REPORT.md --strict
+          cat LINK_REPORT.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Link Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-report
+          path: LINK_REPORT.md

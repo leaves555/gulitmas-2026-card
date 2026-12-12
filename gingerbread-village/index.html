@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rooftop Sleigh Dash · Guildmas Stop O</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hud">
+    <div>
+      <span class="badge">STOP O · ROOFTOP EDITION</span>
+      <h1>Rooftop Sleigh Dash</h1>
+      <p class="subtitle">Hop across gingerbread rooftops, grab gifts, dodge chimneys. Press Space / Up or tap the game.</p>
+    </div>
+    <div class="hud-right">
+      <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+      <div class="stat"><span>Best</span><strong id="best">0</strong></div>
+      <div class="stat"><span>Gifts</span><strong id="gifts">0</strong></div>
+      <div class="controls">
+        <button id="btn-start" class="btn btn-primary">Start</button>
+        <button id="btn-sound" class="btn">Sound: On</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div id="toast" class="toast" role="status" aria-live="polite">Press Start, then Space or Up Arrow to jump.</div>
+    <canvas id="game" width="900" height="360" tabindex="0" aria-label="Rooftop Sleigh Dash game. Press Space or Up Arrow to jump."></canvas>
+    <p class="hint">Tip: you can double-jump once in mid-air. Collect 10 gifts to light the North Star!</p>
+  </main>
+
+  <footer class="footer">
+    <span>12 Days of Guildmas · Stop O</span>
+    <span id="stats">North Star: dark</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
