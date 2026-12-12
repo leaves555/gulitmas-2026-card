@@ -221,6 +221,7 @@
   });
   canvas.addEventListener("pointerdown", () => (running ? jump() : start()));
   window.addEventListener("keydown", (e) => {
+    if (e.target instanceof HTMLButtonElement) return;
     if (e.code === "Space" || e.code === "ArrowUp") {
       e.preventDefault();
       if (running) jump();
